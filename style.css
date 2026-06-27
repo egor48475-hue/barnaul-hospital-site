@@ -1,0 +1,216 @@
+/* style.css */
+/* Стили для шапки сайта */
+.site-header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Мягкая тень снизу */
+    position: sticky; /* Прилипает к верху при прокрутке */
+    top: 0;
+    z-index: 100; /* Поверх всех остальных элементов */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between; /* Разносит элементы по краям */
+    align-items: center;
+    flex-wrap: wrap; /* Чтобы на мобильных переносилось */
+}
+
+/* Бренд (название больницы) */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    background: #f0f7ff;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-name {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.city-name {
+    font-size: 0.85rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Заголовок страницы справа */
+.header-title {
+    text-align: right;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.header-title p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: #868e96;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .header-title {
+        text-align: center;
+    }
+}
+
+:root {
+    --primary-color: #0069d9; /* Спокойный медицинский синий */
+    --accent-color: #17a2b8;  /* Бирюзовый акцент */
+    --text-color: #343a40;    /* Темно-серый для текста (мягче черного) */
+    --bg-gradient-start: #f8f9fa;
+    --bg-gradient-end: #e9ecef;
+}
+
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    
+    /* Новый фон: очень светлый серо-голубой оттенок */
+    background-color: #f4f6f9; 
+    
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+header p {
+    color: #6c757d;
+    font-size: 1.1em;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Контейнер схемы */
+.pc-scheme-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Чуть шире для удобства */
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Мягкая тень */
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.pc-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Если картинка не загрузится, покажем серый фон */
+    background-color: #f1f3f5; 
+    min-height: 400px; 
+}
+
+/* Кликабельные точки */
+.hotspot {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background-color: var(--accent-color);
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистая анимация */
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.hotspot:hover, .hotspot.active {
+    transform: translate(-50%, -50%) scale(1.4);
+    background-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(23, 162, 184, 0.6);
+}
+
+/* Панель информации с эффектом стекла */
+#info-panel {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.85); /* Полупрозрачный белый */
+    backdrop-filter: blur(10px); /* Размытие фона под панелью */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 6px solid var(--primary-color);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px); /* Небольшой сдвиг вниз при скрытии */
+    pointer-events: none;
+}
+
+h2 { 
+    margin-top: 0; 
+    color: var(--primary-color); 
+    font-size: 1.5em;
+}
+
+p {
+    font-size: 1.05em;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9em;
+    color: #adb5bd;
+}
