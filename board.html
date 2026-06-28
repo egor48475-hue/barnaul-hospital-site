@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доска заявок | КГБУЗ ГБ №10</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специфичные стили для доски */
+        .board-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .column {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        .column-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .count-badge {
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ticket-card {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .ticket-card.status-done {
+            border-left-color: #28a745;
+            opacity: 0.8;
+        }
+
+        .ticket-card.status-progress {
+            border-left-color: #ffc107;
+        }
+
+        .ticket-room {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .ticket-name {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .ticket-problem {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .ticket-date {
+            font-size: 0.75rem;
+            color: #adb5bd;
+            margin-bottom: 12px;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-progress { background: #fff3cd; color: #856404; }
+        .btn-progress:hover { background: #ffeaa7; }
+
+        .btn-done { background: #d4edda; color: #155724; }
+        .btn-done:hover { background: #c3e6cb; }
+
+        .btn-delete { background: #f8d7da; color: #721c24; margin-left: auto; }
+        .btn-delete:hover { background: #f5c6cb; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #adb5bd;
+            font-style: italic;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: gap 0.2s;
+        }
+
+        .back-link:hover { gap: 12px; }
+    </style>
+</head>
+<body>
+    <!-- Та же шапка, что и на главной -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="logo-icon">🏥</div>
+                <div class="brand-text">
+                    <span class="hospital-name">КГБУЗ «Городская больница №10»</span>
+                    <span class="city-name">г. Барнаул</span>
+                </div>
+            </div>
+            <div class="header-title">
+                <h1>Доска заявок ИТ-отдела</h1>
+                <p>Управление обращениями сотрудников</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="board-container">
+            <a href="index.html" class="back-link">← Вернуться к справочнику</a>
+            
+            <div class="columns">
+                <!-- Колонка: Новые -->
+                <div class="column" id="col-new">
+                    <div class="column-title">
+                         Новые
+                        <span class="count-badge" id="count-new">0</span>
+                    </div>
+                    <div class="tickets-list" id="list-new"></div>
+                </div>
+
+                <!-- Колонка: В работе -->
+                <div class="column" id="col-progress">
+                    <div class="column-title">
+                        🔧 В работе
+                        <span class="count-badge" id="count-progress">0</span>
+                    </div>
+                    <div class="tickets-list" id="list-progress"></div>
+                </div>
+
+                <!-- Колонка: Выполнено -->
+                <div class="column" id="col-done">
+                    <div class="column-title">
+                        ✅ Выполнено
+                        <span class="count-badge" id="count-done">0</span>
+                    </div>
+                    <div class="tickets-list" id="list-done"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подключаем ОБА скрипта -->
+    <script src="data.js"></script>
+    <script src="board.js"></script>
+</body>
+</html>

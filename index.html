@@ -1,61 +1,90 @@
 <!DOCTYPE html>
 <html lang="ru">
-<header class="site-header">
-    <div class="header-container">
-        <!-- Левая часть: Логотип и название -->
-        <div class="header-brand">
-            <div class="logo-icon">🏥</div> <!-- Можно заменить на картинку логотипа -->
-            <div class="brand-text">
-                <span class="hospital-name">КГБУЗ «Городская больница №10»</span>
-                <span class="city-name">г. Барнаул</span>
-            </div>
-        </div>
-
-        <!-- Правая часть: Заголовок страницы -->
-        <div class="header-title">
-            <h1>Комплектующие ПК</h1>
-            <p>Интерактивный справочник для сотрудников</p>
-        </div>
-    </div>
-</header>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Устройство ПК | ГБУЗ «Городская больница №10»</title>
+    <title>Устройство ПК | КГБУЗ «Городская больница №10»</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Нажмите на подсвеченную точку на схеме, чтобы узнать подробности.</h1>
-            </header>
+    <!-- ЕДИНСТВЕННАЯ ШАПКА САЙТА -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="logo-icon">🏥</div>
+                <div class="brand-text">
+                    <span class="hospital-name">КГБУЗ «Городская больница №10»</span>
+                    <span class="city-name">г. Барнаул</span>
+                </div>
+            </div>
+            <div class="header-title">
+                <h1>Комплектующие ПК</h1>
+                <p>Интерактивный справочник для сотрудников</p>
+            </div>
+        </div>
+    </header>
 
     <main>
         <!-- Контейнер для схемы -->
-         <div class="pc-scheme-container">
+        <div class="pc-scheme-container">
             <img src="images/pc_diagram.png" alt="Схема внутреннего устройства ПК" class="pc-image">
+            
+            <!-- Точки на схеме -->
             <button class="hotspot" data-part="cpu" style="top: 50%; left: 48%;" title="Процессор"></button>
             <button class="hotspot" data-part="ram" style="top: 48%; left: 42%;" title="Оперативная память"></button>
             <button class="hotspot" data-part="gpu" style="top: 52%; left: 65%;" title="Видеокарта"></button>
             <button class="hotspot" data-part="psu" style="top: 78%; left: 62%;" title="Блок питания"></button>
             <button class="hotspot" data-part="motherboard" style="top: 76%; left: 50%;" title="Материнская плата"></button>
             <button class="hotspot" data-part="storage" style="top: 78%; left: 34%;" title="Накопитель"></button>
-	    <button class="hotspot" data-part="ohlazdenie" style="top: 23%; left: 48%;" title="Система охлаждения"></button>
-
+            <button class="hotspot" data-part="ohlazdenie" style="top: 23%; left: 48%;" title="Система охлаждения"></button>
         </div>
 
-        <!-- Блок информации -->
+        <!-- Блок информации о комплектующих -->
         <section id="info-panel" class="hidden">
             <h2 id="part-title">Выберите компонент</h2>
             <p id="part-desc">Нажмите на подсвеченную точку на схеме, чтобы узнать подробности.</p>
         </section>
+
+        <!-- БЛОК ЗАЯВОК -->
+        <div class="ticket-section">
+            <button id="open-ticket-btn" class="ticket-button">
+                🛠️ Подать заявку в ИТ-отдел
+            </button>
+            
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="board.html" class="board-link">📋 Посмотреть доску заявок →</a>
+            </div>
+        </div>
+
+        <!-- Модальное окно формы -->
+        <div id="ticket-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Заявка в ИТ-отдел</h2>
+                <form id="ticket-form">
+                    <label>Ваше ФИО:
+                        <input type="text" id="user-name" required placeholder="Иванова А.А.">
+                    </label>
+                    <label>Номер кабинета:
+                        <input type="text" id="room-number" required placeholder="305">
+                    </label>
+                    <label>Описание проблемы:
+                        <textarea id="problem-desc" rows="4" required placeholder="Не печатает принтер..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
     </main>
 
     <footer>
         <p>© КГБПОУ "МКС и ПТ". Информационные системы и программирование.</p>
-	<p>© КГБУЗ «Городская больница №10» г. Барнаул.</p>
-	<p> 2026г.</p>
+        <p>© КГБУЗ «Городская больница №10» г. Барнаул.</p>
+        <p>2026г.</p>
     </footer>
 
+    <!-- СКРИПТЫ ПОДКЛЮЧАЮТСЯ ТОЛЬКО ОДИН РАЗ И В ПРАВИЛЬНОМ ПОРЯДКЕ -->
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

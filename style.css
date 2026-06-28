@@ -1,11 +1,29 @@
-/* style.css */
-/* Стили для шапки сайта */
+/* style.css - ИСПРАВЛЕННАЯ ВЕРСИЯ */
+
+:root {
+    --primary-color: #0069d9;
+    --accent-color: #17a2b8;
+    --text-color: #343a40;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background-color: #f4f6f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== ШАПКА САЙТА ===== */
 .site-header {
     background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Мягкая тень снизу */
-    position: sticky; /* Прилипает к верху при прокрутке */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
     top: 0;
-    z-index: 100; /* Поверх всех остальных элементов */
+    z-index: 100;
     border-bottom: 1px solid #e9ecef;
 }
 
@@ -14,12 +32,11 @@
     margin: 0 auto;
     padding: 15px 20px;
     display: flex;
-    justify-content: space-between; /* Разносит элементы по краям */
+    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap; /* Чтобы на мобильных переносилось */
+    flex-wrap: wrap;
 }
 
-/* Бренд (название больницы) */
 .header-brand {
     display: flex;
     align-items: center;
@@ -56,7 +73,6 @@
     letter-spacing: 0.5px;
 }
 
-/* Заголовок страницы справа */
 .header-title {
     text-align: right;
 }
@@ -74,74 +90,34 @@
     color: #868e96;
 }
 
-/* Адаптив для телефонов */
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;
         text-align: center;
         gap: 15px;
     }
-    
-    .header-title {
-        text-align: center;
-    }
+    .header-title { text-align: center; }
 }
 
-:root {
-    --primary-color: #0069d9; /* Спокойный медицинский синий */
-    --accent-color: #17a2b8;  /* Бирюзовый акцент */
-    --text-color: #343a40;    /* Темно-серый для текста (мягче черного) */
-    --bg-gradient-start: #f8f9fa;
-    --bg-gradient-end: #e9ecef;
-}
-
-
-body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: var(--text-color);
-    
-    /* Новый фон: очень светлый серо-голубой оттенок */
-    background-color: #f4f6f9; 
-    
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    text-align: center;
-    padding: 40px 20px 20px;
-}
-
-h1 {
-    color: var(--primary-color);
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-header p {
-    color: #6c757d;
-    font-size: 1.1em;
-}
-
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
 main {
     flex: 1;
-    padding: 20px;
+    padding: 30px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/* Контейнер схемы */
+/* Схема ПК */
 .pc-scheme-container {
     position: relative;
     width: 100%;
-    max-width: 900px; /* Чуть шире для удобства */
+    max-width: 900px;
     background: white;
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Мягкая тень */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     overflow: hidden;
     border: 1px solid rgba(0,0,0,0.05);
 }
@@ -150,12 +126,11 @@ main {
     width: 100%;
     height: auto;
     display: block;
-    /* Если картинка не загрузится, покажем серый фон */
-    background-color: #f1f3f5; 
-    min-height: 400px; 
+    background-color: #f1f3f5;
+    min-height: 400px;
 }
 
-/* Кликабельные точки */
+/* Точки на схеме */
 .hotspot {
     position: absolute;
     width: 28px;
@@ -165,7 +140,7 @@ main {
     border-radius: 50%;
     cursor: pointer;
     transform: translate(-50%, -50%);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистая анимация */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: 10;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
@@ -176,13 +151,13 @@ main {
     box-shadow: 0 0 15px rgba(23, 162, 184, 0.6);
 }
 
-/* Панель информации с эффектом стекла */
+/* Панель информации */
 #info-panel {
     width: 100%;
     max-width: 900px;
     margin-top: 30px;
-    background: rgba(255, 255, 255, 0.85); /* Полупрозрачный белый */
-    backdrop-filter: blur(10px); /* Размытие фона под панелью */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding: 30px;
     border-radius: 16px;
@@ -193,10 +168,130 @@ main {
 
 .hidden {
     opacity: 0;
-    transform: translateY(20px); /* Небольшой сдвиг вниз при скрытии */
+    transform: translateY(20px);
     pointer-events: none;
 }
 
+/* ===== БЛОК ЗАЯВОК ===== */
+.ticket-section {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 30px;
+}
+
+.ticket-button {
+    display: block;
+    width: 100%;
+    padding: 18px 30px;
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 105, 217, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ticket-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 105, 217, 0.4);
+}
+
+.board-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+}
+.board-link:hover { opacity: 0.7; }
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+}
+.close-modal:hover { color: #333; }
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+.submit-btn:hover { background: #0056b3; }
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
 h2 { 
     margin-top: 0; 
     color: var(--primary-color); 
@@ -210,7 +305,8 @@ p {
 
 footer {
     text-align: center;
-    padding: 30px;
+    padding: 30px 20px;
     font-size: 0.9em;
     color: #adb5bd;
+    margin-top: auto; /* Прижимает футер к низу */
 }
