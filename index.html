@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- ЕДИНСТВЕННАЯ ШАПКА САЙТА -->
+    <!-- ШАПКА САЙТА -->
     <header class="site-header">
         <div class="header-container">
             <div class="header-brand">
@@ -25,11 +25,15 @@
     </header>
 
     <main>
-        <!-- Контейнер для схемы -->
+        <!-- ИНСТРУКЦИЯ (ВЕРНУЛИ КАК ПРОСИЛ) -->
+        <div class="instruction-text">
+            Нажмите на подсвеченную точку на схеме, чтобы узнать подробности о комплектующем.
+        </div>
+
+        <!-- СХЕМА С ТОЧКАМИ -->
         <div class="pc-scheme-container">
             <img src="images/pc_diagram.png" alt="Схема внутреннего устройства ПК" class="pc-image">
             
-            <!-- Точки на схеме -->
             <button class="hotspot" data-part="cpu" style="top: 50%; left: 48%;" title="Процессор"></button>
             <button class="hotspot" data-part="ram" style="top: 48%; left: 42%;" title="Оперативная память"></button>
             <button class="hotspot" data-part="gpu" style="top: 52%; left: 65%;" title="Видеокарта"></button>
@@ -39,10 +43,10 @@
             <button class="hotspot" data-part="ohlazdenie" style="top: 23%; left: 48%;" title="Система охлаждения"></button>
         </div>
 
-        <!-- Блок информации о комплектующих -->
+        <!-- ПАНЕЛЬ ИНФОРМАЦИИ -->
         <section id="info-panel" class="hidden">
             <h2 id="part-title">Выберите компонент</h2>
-            <p id="part-desc">Нажмите на подсвеченную точку на схеме, чтобы узнать подробности.</p>
+            <p id="part-desc">Нажмите на точку выше.</p>
         </section>
 
         <!-- БЛОК ЗАЯВОК -->
@@ -56,7 +60,7 @@
             </div>
         </div>
 
-        <!-- Модальное окно формы -->
+        <!-- МОДАЛЬНОЕ ОКНО -->
         <div id="ticket-modal" class="modal hidden">
             <div class="modal-content">
                 <span class="close-modal">&times;</span>
@@ -83,7 +87,7 @@
         <p>2026г.</p>
     </footer>
 
-    <!-- СКРИПТЫ ПОДКЛЮЧАЮТСЯ ТОЛЬКО ОДИН РАЗ И В ПРАВИЛЬНОМ ПОРЯДКЕ -->
+    <!-- СКРИПТЫ -->
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>

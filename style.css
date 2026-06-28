@@ -1,4 +1,4 @@
-/* style.css - ИСПРАВЛЕННАЯ ВЕРСИЯ */
+/* style.css - ФИНАЛЬНАЯ ВЕРСИЯ */
 
 :root {
     --primary-color: #0069d9;
@@ -17,7 +17,7 @@ body {
     flex-direction: column;
 }
 
-/* ===== ШАПКА САЙТА ===== */
+/* ===== ШАПКА ===== */
 .site-header {
     background-color: #ffffff;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
@@ -110,7 +110,18 @@ main {
     box-sizing: border-box;
 }
 
-/* Схема ПК */
+/* Инструкция над схемой */
+.instruction-text {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding: 0 20px;
+}
+
 .pc-scheme-container {
     position: relative;
     width: 100%;
@@ -130,7 +141,6 @@ main {
     min-height: 400px;
 }
 
-/* Точки на схеме */
 .hotspot {
     position: absolute;
     width: 28px;
@@ -151,7 +161,6 @@ main {
     box-shadow: 0 0 15px rgba(23, 162, 184, 0.6);
 }
 
-/* Панель информации */
 #info-panel {
     width: 100%;
     max-width: 900px;
@@ -170,9 +179,10 @@ main {
     opacity: 0;
     transform: translateY(20px);
     pointer-events: none;
+    display: none !important; /* ВАЖНО: скрывает элементы полностью */
 }
 
-/* ===== БЛОК ЗАЯВОК ===== */
+/* ===== КНОПКА ЗАЯВКИ ===== */
 .ticket-section {
     width: 100%;
     max-width: 900px;
@@ -192,6 +202,8 @@ main {
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(0, 105, 217, 0.3);
     transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 50;
 }
 
 .ticket-button:hover {
@@ -210,7 +222,7 @@ main {
 }
 .board-link:hover { opacity: 0.7; }
 
-/* Модальное окно */
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
 .modal {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -219,10 +231,8 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: 9999;
 }
-
-.modal.hidden { display: none; }
 
 .modal-content {
     background: white;
@@ -308,5 +318,5 @@ footer {
     padding: 30px 20px;
     font-size: 0.9em;
     color: #adb5bd;
-    margin-top: auto; /* Прижимает футер к низу */
+    margin-top: auto;
 }
